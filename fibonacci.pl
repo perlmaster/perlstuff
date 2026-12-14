@@ -1,17 +1,4 @@
 #!/usr/local/bin/perl -w
-
-######################################################################
-#
-# File      : fibonacci.pl
-#
-# Author    : Barry Kimelman
-#
-# Created   : May 8, 2007
-#
-# Purpose   : Calculate Fibonacci numbers
-#
-######################################################################
-
 use strict;
 use warnings;
 use Getopt::Std;
@@ -25,38 +12,6 @@ my %options = ( "d" => 0 , "h" => 0 );
 
 ######################################################################
 #
-# Function  : fibonacci
-#
-# Purpose   : Display the requested number of fibonacci numbers
-#
-# Inputs    : $_[0] - 1-origin number of fibonacci numbers to be displayed
-#
-# Output    : the requested number of fibonacci numbers
-#
-# Returns   : The last number in the sequence
-#
-# Example   : $fib_num = fibonacci(4);
-#
-# Notes     : (none)
-#
-######################################################################
-
-sub fibonacci
-{
-	my ( $fib ) = @_;
-	my ( @fibs , $number , $result );
-
-	@fibs = map { 1 } (1 .. $fib);
-	if ( $fib > 2 ) {
-		map { $fibs[$_] = $fibs[$_-2] + $fibs[$_-1] } (2 .. $fib-1);
-	}
-	print join(" , ",@fibs),"\n\n";
-
-	return $fibs[$fib-1];
-} # end of fibonacci
-
-######################################################################
-#
 # Function  : MAIN
 #
 # Purpose   : Calculate Fibonacci numbers
@@ -67,7 +22,7 @@ sub fibonacci
 #
 # Returns   : 0 --> success , non-zero --> failure
 #
-# Example   : fibonacci.pl 1 2 4 3
+# Example   : fibonacci.pl 3
 #
 # Notes     : (none)
 #
@@ -75,20 +30,22 @@ sub fibonacci
 
 MAIN:
 {
-	my ( $status , $result );
+	my ( $status , $count , @fib );
 
-	$status = getopts("hd",\%options);
-	if ( $options{"h"} ) {
-		display_pod_help($0);
-		exit 0;
-	} # IF
-	unless ( $status && 0 < scalar @ARGV ) {
-		die("Usage : $0 [-hd] count [... count]\n");
-	} # UNLESS
+    $status = getopts("hd",\%options);
+    if ( $options{"h"} ) { 
+        display_pod_help($0);
+        exit 0;
+    } # IF
+    unless ( $status && 1 == scalar@ARGV ) { 
+        die("Usage : $0 [-hd] count\n");
+    } # UNLESS
 
-	foreach my $number ( @ARGV ) {
-		$result = fibonacci($number);
-	} # FOREACH
+    $count = $ARGV[0];
+    @fib = ( 1 ,1 );
+    map { $fib[$_] = $fib[$_-1] + $fib[$_-2] } ( 2 .. $count - 1); 
+
+    print join(" , ",@fib),"\n";
 
 	exit 0;
 } # end of MAIN
@@ -99,7 +56,7 @@ fibonacci.pl - Calculate Fibonacci numbers
 
 =head1 SYNOPSIS
 
-fibonacci.pl [-hd] count [... count]
+fibonacci.pl [-hd] count
 
 =head1 DESCRIPTION
 
